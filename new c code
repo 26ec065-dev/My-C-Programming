@@ -1,0 +1,97 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+void addStudent() {
+    struct Student s;
+    FILE *fp;
+
+    fp = fopen("students.txt", "a");
+
+    if (fp == NULL) {
+        printf("File cannot be opened!\n");
+        return;
+    }
+
+    printf("\nEnter Roll Number: ");
+    scanf("%d", &s.roll);
+
+    printf("Enter Student Name: ");
+    scanf(" %49[^\n]", s.name);
+
+    printf("Enter Marks: ");
+    scanf("%f", &s.marks);
+
+    fprintf(fp, "%d %s %.2f\n",
+            s.roll, s.name, s.marks);
+
+    fclose(fp);
+
+    printf("\nStudent record added successfully!\n");
+}
+
+void displayStudents() {
+    struct Student s;
+    FILE *fp;
+
+    fp = fopen("students.txt", "r");
+
+    if (fp == NULL) {
+        printf("\nNo records found!\n");
+        return;
+    }
+
+    printf("\n----- STUDENT RECORDS -----\n");
+
+    while (fscanf(fp, "%d %49s %f",
+                  &s.roll, s.name, &s.marks) == 3) {
+
+        printf("\nRoll Number : %d", s.roll);
+        printf("\nName        : %s", s.name);
+        printf("\nMarks       : %.2f\n", s.marks);
+    }
+
+    fclose(fp);
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== STUDENT MANAGEMENT SYSTEM =====");
+        printf("\n1. Add Student");
+        printf("\n2. Display Students");
+        printf("\n3. Exit");
+        printf("\nEnter your choice: ");
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input!\n");
+            return 1;
+        }
+
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+
+            case 2:
+                displayStudents();
+                break;
+
+            case 3:
+                printf("\nThank you!\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
